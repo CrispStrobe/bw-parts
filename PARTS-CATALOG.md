@@ -866,3 +866,14 @@ catalog entries, plus UI aliases (keypad, meter, shift_register, etc.).
 | MC6850 ACIA | MC6850 | (sidecar `_note`) | Motorola DS9493 (rev 4) |
 | TMS9918A VDP | TMS9918A | (sidecar `_note`) | TI SPPS017 |
 | MC6845 CRTC | MC6845 | (sidecar `_note`) | Motorola DS9563 |
+
+### Breadboard module: BH1750 ambient light sensor (2026-12-08)
+
+Added so Brickwright's CrispLib sensor benches can seat their light sensor on the
+breadboard instead of floating it. Terminal names and order are bw-board's
+(`bh1750`, src/devices/i2c-sensors.js); the footprint follows the GY-302
+breakout's single header (VCC, GND, SCL, SDA, ADDR).
+
+| # | Kind slug | Name EN / DE | Terminals | Engine | Art |
+|---|-----------|-------------|-----------|--------|-----|
+| 277 | `bh1750` | BH1750 light sensor (GY-302) / BH1750-Lichtsensor (GY-302) | vcc, gnd, sda, scl, addr | modeled | done |
