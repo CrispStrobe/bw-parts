@@ -44,6 +44,9 @@ for (const k of ONE_ROW) {
   assert.deepEqual(byCol, byX, `${k}: footprint columns run in the legs' order`);
   assert.ok(Object.values(leads).every((l) => l.dRow === 0), `${k}: one row`);
 }
+for (const kind of ['microbit', 'microbit_breakout']) {
+  legsOk(kind, JSON.parse(read(`${kind}.json`)), read(`${kind}.svg`));
+}
 let variants = 0;
 for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.json'))) {
   const sc = JSON.parse(read(f));
