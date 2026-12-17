@@ -58,7 +58,7 @@ when the existing part passes the same pin and seating checks for the named buil
   internal video RAM from externally simulated pins. Swapping MODE with a
   strobe fails the fixture.
 
-- [ ] **PART-04 · BB-Z80 · Check the text terminal.** Reuse `z80`, `mc6850`,
+- [x] **PART-04 · BB-Z80 · Check the text terminal.** Reuse `z80`, `mc6850`,
   `mc6845`, `74hc244`, `74hc374` and the nine-terminal `ps2` interface.
   **Done when** the PART-01 table resolves ACIA `cs2b`, CRTC `csb` and
   `rsb`, keyboard D0–D7 and data available, and both buffer enables.
