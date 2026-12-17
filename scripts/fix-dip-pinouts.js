@@ -17,6 +17,11 @@ const path = require('path');
 
 /** Pin 1..N, by the sidecar's own terminal names, with the datasheet cited. */
 const PINOUTS = {
+  // TI SN74LS193 (SDLS): 1..8 D1,Q1,Q0,DOWN,UP,Q2,Q3,GND;
+  // 9..16 Q3,Q2,/LOAD,/CO,/BO,CLR,D0,VCC. The sidecar's old right column
+  // had VCC at the bottom, so the re-laid top row must be in this order.
+  '74ls193': ['d1', 'q1', 'q0', 'down', 'up', 'q2', 'q3', 'gnd',
+    'd3', 'd2', 'loadb', 'cob', 'bob', 'clr', 'd0', 'vcc'],
   // TI LM358 (SLOS068): 1 OUT1, 2 IN1-, 3 IN1+, 4 GND, 5 IN2+, 6 IN2-, 7 OUT2, 8 VCC
   lm358: ['1_out', '1_neg', '1_pos', 'gnd', '2_pos', '2_neg', '2_out', 'vcc'],
   // TI LM393 (SLCS005): same pinout as the LM358
