@@ -4,6 +4,10 @@ SVG part art and terminal metadata for the bw-circuit-designer campaign.
 123 component kinds, each with a bench-style SVG and a JSON sidecar that
 positions terminals for hit-testing. Not a fork — written from scratch.
 
+Start with the [breadboard parts roadmap](docs/BREADBOARD-ROADMAP.md)
+for new parts, verified footprints and connector work. The
+[parts catalog](PARTS-CATALOG.md) records the current inventory.
+
 ## What is in the repo
 
 | Artefact | Count / size | Notes |
