@@ -29,7 +29,7 @@ when the existing part passes the same pin and seating checks for the named buil
 
 ## P0 — Prepare the first three builds
 
-- [ ] **PART-01 · BB-BASE · Record the working set.** Start from the stack,
+- [x] **PART-01 · BB-BASE · Record the working set.** Start from the stack,
   music and text-terminal bills of materials. Compare the JSON, SVG, footprint
   and engine terminal names with the editor's vendored revision.
   **Done when** each required kind has an owner and a disposition of reuse,
