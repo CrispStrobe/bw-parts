@@ -1,5 +1,9 @@
 # Parts Catalog — bw-circuit-designer
 
+Track proposed additions and seating repairs in the
+[breadboard parts roadmap](docs/BREADBOARD-ROADMAP.md). Add a catalog
+entry when its package and pin identities have been checked.
+
 > **This is the single canonical parts list for the circuit designer.**
 > bw-board owns engine kind names; this file owns everything else:
 > catalogue entry, slug, art, variants, identification confidence.
