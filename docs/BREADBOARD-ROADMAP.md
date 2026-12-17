@@ -37,7 +37,7 @@ when the existing part passes the same pin and seating checks for the named buil
   absent seating and unsupported behavior. Removing one required footprint
   fails the check with the affected lesson and part name.
 
-- [ ] **PART-02 · BB-TTL · Seat the 74LS193.** The current
+- [x] **PART-02 · BB-TTL · Seat the 74LS193.** The current
   [sidecar](../parts/74ls193.json) has 16 terminals and no footprint. Use
   the [TI SN74LS193 N-package top view](https://www.ti.com/lit/ds/symlink/sn74ls193.pdf)
   to establish pin order before regenerating the drawing. The old right-hand
