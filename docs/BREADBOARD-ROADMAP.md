@@ -49,7 +49,7 @@ when the existing part passes the same pin and seating checks for the named buil
   pin 9 is `d3` and pin 11 is `loadb`. [DIP art](../generate-dip-art.js)
   matches the lead tips. The handoff identifies both c14/pc115 and c15/pc116.
 
-- [ ] **PART-03 · BB-MUSIC · Check the W65C02 workstation.** Reuse the
+- [x] **PART-03 · BB-MUSIC · Check the W65C02 workstation.** Reuse the
   existing `w65c02`, `w65c22`, `ay8912`, `tms9918`, `62256` and `28c256`
   footprints from the PART-01 inventory.
   **Done when** a fixture maps every CPU data bit to the matching AY
