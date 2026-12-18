@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "eepromProgrammer": {
+    "device": "28C256",
+    "socketPins": ["a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10", "a11", "a12", "a13", "a14", "d0", "d1", "d2", "d3", "d4", "d5", "d6", "d7", "ceb", "oeb", "web", "vcc", "gnd"],
+    "supply": { "vcc": 5.0, "tolerance": 0.25, "gnd": 0 },
+    "checks": [
+      { "signal": "web", "pin": 27, "polarity": "active-low", "note": "Write enable; high or readOnly protection retains the image" },
+      { "signal": "a14", "pin": 1, "note": "MSB address; independently verified against the 62256 SRAM pinout" },
+      { "signal": "ceb", "pin": 20, "polarity": "active-low", "note": "Chip enable (62256 names the same pin csb)" },
+      { "signal": "oeb", "pin": 22, "polarity": "active-low" }
+    ],
+    "bootTransfer": "Verify the complete programmed image on the socket, then carry the verified bytes unchanged into a second circuit's 28C256 and boot its CPU."
+  },
+  "storageRevisions": {
+    "cassette": {
+      "connector": "3-conductor cassette jack (audio in, audio out, return)",
+      "key": "shared sleeve ground; left/right contacts distinct",
+      "supply": "no supply pin; isolated audio return",
+      "mode": "FSK/audio tape record and replay",
+      "pins": [
+        { "name": "audio_in", "role": "output from recorder into tape" },
+        { "name": "audio_out", "role": "input from tape into recorder" },
+        { "name": "gnd", "role": "signal return" }
+      ]
+    },
+    "sd": {
+      "connector": "SD card socket (9 contacts, keyed notch)",
+      "key": "card notch prevents reversed insertion; 3.3 V supply",
+      "supply": { "vcc": 3.3, "tolerance": 0.3, "gnd": 0 },
+      "mode": "SPI: CS, SCLK, MOSI, MISO",
+      "pins": [
+        { "name": "cs", "role": "chip select active-low" },
+        { "name": "sck", "role": "serial clock" },
+        { "name": "mosi", "role": "data in" },
+        { "name": "miso", "role": "data out" },
+        { "name": "vcc", "role": "3.3 V supply" },
+        { "name": "gnd", "role": "supply return" }
+      ]
+    },
+    "compactflash": {
+      "connector": "50-pin CF card header (keyed slot, two-row pin numbering)",
+      "key": "polarized card slot key prevents upside-down insertion",
+      "supply": { "vcc": 5.0, "note": "3.3 V cards need a 3.3 V carrier; do not assume 5 V tolerance" },
+      "mode": "8-bit memory/True IDE mode with distinct chip selects",
+      "pins": [
+        { "name": "d0", "role": "data bit 0" },
+        { "name": "d7", "role": "data bit 7" },
+        { "name": "ce1b", "role": "primary chip select active-low" },
+        { "name": "ce2b", "role": "secondary chip select active-low" },
+        { "name": "oeb", "role": "output enable active-low" },
+        { "name": "web", "role": "write enable active-low" },
+        { "name": "gnd", "role": "supply return" }
+      ]
+    },
+    "floppy": {
+      "connector": "34-pin IDC floppy ribbon header with polarizing key",
+      "key": "pin key/blocked hole prevents reversed ribbon; odd pins return",
+      "supply": { "vcc": 5.0, "tolerance": 0.25, "gnd": 0 },
+      "mode": "MFM read/write with index, track-zero and write-protect sense",
+      "pins": [
+        { "name": "gnd", "role": "odd pin signal return" },
+        { "name": "indexb", "role": "index pulse active-low" },
+        { "name": "trk0b", "role": "track 00 active-low" },
+        { "name": "wpb", "role": "write protect active-low" },
+        { "name": "rdatab", "role": "read data active-low" },
+        { "name": "wdatab", "role": "write data active-low" },
+        { "name": "stepb", "role": "head step active-low" },
+        { "name": "dirb", "role": "head direction active-low" }
+      ]
+    }
+  }
+}

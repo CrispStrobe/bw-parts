@@ -83,22 +83,32 @@ when the existing part passes the same pin and seating checks for the named buil
   or missing packages. The video card exposes its interrupt and select inputs.
   The serial jumper table can distinguish ground from A4 on ACIA `cs2b`.
 
-- [ ] **PART-07 · BB-VIDEO · Cover scan and display interfaces.** Check
+- [x] **PART-07 · BB-VIDEO · Cover scan and display interfaces.** Check
   `74ls161`, `74hc138`, `28c256`, `matrix8x8` and shift registers for the
   ROM animation and character generator. Agree the monitor input contract
   with the engine before drawing any new connector.
   **Done when** all eight rows and columns have distinct positions and
   documented polarity. A signal-driven monitor exposes RGB, horizontal and
   vertical sync and return. A test rejects substituting the existing
-  `simplevga_card` bus connector for these inputs.
+  `simplevga_card` bus connector for these inputs. Complete:
+  `contracts/video-interfaces.json`, `docs/VIDEO-STORAGE-INTERFACES.md` and
+  `test/video-storage-interfaces.js` verify distinct positions/polarity and
+  shift order for the scan/display parts, define the RGB/active-low
+  HSYNC/VSYNC/return monitor input contract, and reject `simplevga_card`'s
+  vcc/gnd/bus/bank connector as a monitor substitution.
 
-- [ ] **PART-08 · BB-LAB · EEPROM and storage interfaces.** Start with
+- [x] **PART-08 · BB-LAB · EEPROM and storage interfaces.** Start with
   the PART-03 memory pair and a programmer socket. Extend the PART-05
   connector scheme separately for cassette, SD, CompactFlash and floppy.
   **Done when** the 28C256 write enable and A14 positions are checked
   independently against the SRAM pinout. Each storage revision has a keyed
   pin table, supply assumptions and supported mode. Disk contents and
-  protocol emulation remain engine concerns.
+  protocol emulation remain engine concerns. Complete:
+  `contracts/storage-interfaces.json`, `docs/VIDEO-STORAGE-INTERFACES.md`
+  and `test/video-storage-interfaces.js` define the full 28C256 programmer
+  socket, verify pin 27 `/WE` and pin 1 A14 independently against the 62256
+  SRAM pinout, and record keyed pin tables, supplies and modes for cassette,
+  SD, CompactFlash and floppy.
 
 ## P2 and the parallel wired PC work
 

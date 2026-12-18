@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "monitor": {
+    "kind": "signal_monitor",
+    "description": "Signal-driven RGB monitor input contract. A monitor card exposes the RGB video inputs, TTL sync inputs and signal return directly; it is not the SimpleVGA card bus connector.",
+    "terminals": [
+      { "name": "r", "direction": "input", "domain": "analog", "volts": [0, 0.7], "note": "Red video, 75 ohm termination to return" },
+      { "name": "g", "direction": "input", "domain": "analog", "volts": [0, 0.7], "note": "Green video, 75 ohm termination to return" },
+      { "name": "b", "direction": "input", "domain": "analog", "volts": [0, 0.7], "note": "Blue video, 75 ohm termination to return" },
+      { "name": "hsync", "direction": "input", "domain": "digital", "level": "ttl", "polarity": "active-low", "note": "Horizontal sync (VGA pin 13)" },
+      { "name": "vsync", "direction": "input", "domain": "digital", "level": "ttl", "polarity": "active-low", "note": "Vertical sync (VGA pin 14)" },
+      { "name": "gnd", "direction": "return", "domain": "power", "note": "Signal return / shell (VGA pins 1,2,3,5-8,10)" }
+    ],
+    "required": ["r", "g", "b", "hsync", "vsync", "gnd"],
+    "refuses": {
+      "simplevga_card": "simplevga_card exposes only vcc/gnd/bus/bank; it is a machine-level bus card, not a signal-driven monitor input (missing r, g, b, hsync, vsync)"
+    }
+  },
+  "scanParts": {
+    "74ls161": { "serialOrder": [4, 3, 2, 1, 0], "clock": "rising-edge", "activeLow": ["clrb", "loadb"], "pins": { "q0": 14, "q1": 13, "q2": 12, "q3": 11 } },
+    "74hc138": { "columnPolarity": "active-low", "pins": { "y0b": 15, "y1b": 14, "y2b": 13, "y3b": 12, "y4b": 11, "y5b": 10, "y6b": 9, "y7b": 7 } },
+    "28c256": { "rowBits": ["d0", "d1", "d2", "d3", "d4", "d5", "d6", "d7"], "addressBits": 15 },
+    "matrix8x8": {
+      "rowCount": 8,
+      "colCount": 8,
+      "defaultPolarity": { "colActiveHigh": true, "rowActiveHigh": true },
+      "variants": [
+        { "label": "788AS (col LOW, row HIGH)", "colActiveHigh": false, "rowActiveHigh": true },
+        { "label": "788BS (col HIGH, row LOW)", "colActiveHigh": true, "rowActiveHigh": false },
+        { "label": "default (col HIGH, row HIGH)", "colActiveHigh": true, "rowActiveHigh": true }
+      ]
+    },
+    "74hc165": { "parallelOrder": ["a", "b", "c", "d", "e", "f", "g", "h"], "serialFirstOut": "h", "serialLastOut": "a", "pins": { "shldb": 1, "clk": 2, "qhb": 7, "qh": 9, "ser": 10, "clkinh": 15 } },
+    "74hc595": { "serialIn": "ser", "shiftClock": "srclk", "latchClock": "rclk", "parallelOrder": ["qa", "qb", "qc", "qd", "qe", "qf", "qg", "qh"] }
+  }
+}
